@@ -12,7 +12,8 @@ showreel.mp4 / .jpg       Fundo da primeira tela. Praia ao entardecer,
                           voo baixo. (origem: DRONE_20)
 
 showreel-completo.mp4     Abre no player ao clicar em "Ver showreel".
-                          Tour completo da casa em Ilhabela, com áudio.
+                          Tour completo da casa em Ilhabela, 72s, sem
+                          áudio (o original não tem faixa de som).
                           (origem: video tour da ponta da sela)
 
 work-01 .mp4/.jpg         Casa em Ilhabela — Imobiliário
