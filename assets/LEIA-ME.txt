@@ -1,94 +1,113 @@
-ARQUIVOS DE MÍDIA — o que colocar nesta pasta
+MÍDIA DO SITE — o que já está aqui e o que falta
+=================================================
+
+Os vídeos foram tirados do Drive do Daniel, convertidos de 4K para
+formato de web (1280px, sem som) e recortados nos melhores trechos.
+Os originais NÃO estão nesta pasta: ficaram no Drive dele.
+
+
+JÁ ESTÁ PRONTO
+--------------
+showreel.mp4 / .jpg       Fundo da primeira tela. Praia ao entardecer,
+                          voo baixo. (origem: DRONE_20)
+
+showreel-completo.mp4     Abre no player ao clicar em "Ver showreel".
+                          Tour completo da casa em Ilhabela, com áudio.
+                          (origem: video tour da ponta da sela)
+
+work-01 .mp4/.jpg         Casa em Ilhabela — Imobiliário
+                          (ponta da sela)
+work-02 .mp4/.jpg         Tour de condomínio — FPV
+                          (Vídeo casa tour)
+work-03 .mp4/.jpg         Casamento na praia — Eventos
+                          (DRONE_20)
+work-04 .mp4/.jpg         Festa vista de cima — Eventos
+                          (DRONE_30)
+work-05 .mp4/.jpg         Pôr do sol no litoral — Aéreo
+                          (praia do jacaré, PB)
+work-06 .mp4/.jpg         Recifes e mar aberto — Aéreo
+                          (areia vermelha, PB)
+
+
+work-07 .mp4/.jpg         Show ao vivo — Eventos
+
+nicho-imobiliario.jpg     Capa de cada nicho no carrossel da secao
+nicho-eventos.jpg         Trabalhos.
+nicho-producoes.jpg
+
+logo-topo.png             Logo do topo e do rodape, com fundo
+logo-rodape.png           transparente.
+marca-pre.jpg             O "D" da tela de abertura.
+
+
+AINDA FALTA
+-----------
+daniel.jpg                FOTO DO DANIEL, em pé (4:5), 1000 x 1250,
+                          até 250 KB. Não havia nenhuma no Drive.
+                          De preferência com o drone na mão ou com os
+                          óculos de FPV. Sem avaliação no Google, o
+                          rosto de quem atende é o maior sinal de
+                          confiança que sobra.
+
+og.jpg (opcional)         1200 x 630 — a imagem que aparece quando o
+                          link é colado no WhatsApp ou no Instagram.
+
+
+REGRA DOS RÓTULOS — IMPORTANTE
+===============================
+Parte do acervo é da PARAÍBA, não do Litoral Norte:
+  - work-05 (praia do jacaré)
+  - work-06 (areia vermelha)
+
+Por isso o rótulo deles não cita cidade nenhuma: "Pôr do sol no
+litoral" e "Recifes e mar aberto". É material legítimo do Daniel e
+mostra a qualidade do voo, mas não pode ser apresentado como São
+Sebastião — um corretor daqui reconhece na hora que não é a praia
+dele, e aí o site perde a venda e a credibilidade junto.
+
+O único rótulo que cita cidade é o work-01 ("Casa em Ilhabela"),
+porque Ponta da Sela fica em Ilhabela mesmo.
+
+A CONFIRMAR com o Daniel: de onde são o tour de condomínio (work-02),
+o casamento (work-03) e a festa noturna (work-04)? Pela serra ao fundo
+no casamento, parece Litoral Norte. Se ele confirmar, dá para colocar a
+cidade nesses rótulos também — e o site fica bem mais forte.
+
+
+SE PRECISAR TROCAR ALGUM VÍDEO
+===============================
+Basta substituir o arquivo mantendo o mesmo nome. O site não precisa de
+nenhuma alteração.
+
+Para converter um novo, o padrão usado foi:
+
+  deitado (16:9):
+  ffmpeg -ss INICIO -t 11 -i ORIGINAL.mp4 -vf "scale=1280:-2,fps=30" \
+    -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p \
+    -movflags +faststart work-XX.mp4
+
+  em pé (4:5, recorte central):
+  ffmpeg -ss INICIO -t 11 -i ORIGINAL.mp4 \
+    -vf "crop=ih*4/5:ih,scale=720:-2,fps=30" \
+    -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p \
+    -movflags +faststart work-XX.mp4
+
+Sem o -an o áudio entra junto, e os vídeos da grade tocam sozinhos ao
+passar o mouse — som automático espanta visitante.
+
+
+PERGUNTAS FREQUENTES — CONFERIR COM O DANIEL
 =============================================
+A secao de perguntas ja esta escrita e publicada. Duas respostas sao
+politica de trabalho dele e foram escritas do jeito que converte melhor.
+Confirme com ele antes de rodar trafego pago:
 
-São 15 espaços no site. Enquanto um arquivo não existir, aparece um
-retângulo escrito "FALTA O ARQUIVO". Nada quebra.
+  1. "E se chover ou o vento nao deixar voar?"
+     O site diz que remarca. Confirme que e assim.
 
-NÃO precisa preencher todos de uma vez. A ordem de prioridade está
-marcada abaixo: comece pelos [1], que são os que mais pesam na decisão
-de quem chega pelo anúncio.
+  2. "Posso usar o video onde eu quiser?"
+     O site diz que o video e do cliente, livre para anuncio, portal,
+     Instagram e site. Confirme que ele cede o uso dessa forma.
 
-Use os nomes EXATOS (tudo minúsculo, sem acento, sem espaço).
-Todo vídeo: SEM SOM, porque toca sozinho e mudo no site.
-
-
-[1] O QUE MAIS IMPORTA — faça estes cinco primeiro
----------------------------------------------------
-hero-loop.mp4     Primeira tela. Deitado (16:9), 8 a 12 segundos, até 3 MB.
-hero-loop.jpg     1600 x 900, até 250 KB.
-                  Escolha o voo mais bonito do litoral: costa, mar, mata.
-
-daniel.jpg        FOTO DO DANIEL, em pé (4:5), 1000 x 1250, até 250 KB.
-                  De preferência com o drone na mão ou com os óculos de
-                  FPV. Rosto de quem atende vale muito quando ainda não
-                  há avaliação no Google — é o que faz o visitante
-                  sentir que tem gente do outro lado.
-daniel.mp4        (opcional) mesma proporção, se preferir vídeo no lugar.
-
-video-01.mp4      Três da vitrine, EM PÉ (9:16), como reels.
-video-02.mp4      6 a 10 segundos cada, até 2 MB cada.
-video-03.mp4      Capas: video-01.jpg ... 720 x 1280, até 200 KB.
-
-
-[2] FAIXAS ENTRE SEÇÕES — dão respiro e mostram trabalho
----------------------------------------------------------
-faixa-01.mp4      Deitado e BEM largo (21:9 fica perfeito).
-faixa-01.jpg      Um voo aberto de São Sebastião.
-faixa-02.mp4      Outro voo aberto, de Ilhabela.
-faixa-02.jpg      1600 x 700, até 250 KB cada. Até 3 MB cada vídeo.
-
-
-[3] UM VÍDEO POR SERVIÇO — deitado (16:9), 6 a 10 s, até 2 MB
---------------------------------------------------------------
-servico-imovel.mp4      um imóvel visto de cima
-servico-evento.mp4      uma festa ou casamento
-servico-producao.mp4    bastidor ou plano de produção
-servico-indoor.mp4      passando por dentro de um ambiente
-(cada um com seu .jpg de capa: 1200 x 675, até 200 KB)
-
-
-[4] COMPLETAR A VITRINE E O RESTO
-----------------------------------
-video-04.mp4 a video-06.mp4   mais três em pé (9:16)
-cta-fundo.mp4 / .jpg          fundo do formulário, deitado, discreto
-                              (fica bem escurecido — não use o melhor
-                              plano aqui, ele quase não aparece)
-og.jpg                        1200 x 630 — a imagem que aparece quando o
-                              link é colado no WhatsApp ou Instagram
-
-
-SE VOCÊ NÃO FOR PREENCHER ALGUM
-================================
-Não deixe o retângulo cinza no ar. Me avise qual e eu removo a seção ou
-o espaço — dois minutos. Publicar com "FALTA O ARQUIVO" visível passa
-uma impressão pior do que não ter aquele espaço.
-
-
-COMO DEIXAR OS ARQUIVOS LEVES (grátis, sem instalar nada)
-==========================================================
-
-Vídeo pesado é o que faz a pessoa desistir antes do site abrir —
-principalmente no 4G, que é como a maioria vai chegar pelo anúncio.
-
-VÍDEO   ->  freeconvert.com/video-compressor
-            Suba o arquivo, escolha MP4, mire em 720p.
-            Se passar do tamanho indicado, corte alguns segundos.
-
-IMAGEM  ->  squoosh.app
-            Arraste a foto, escolha MozJPEG à direita,
-            puxe a qualidade para uns 75. Baixe.
-
-
-DE ONDE TIRAR OS ARQUIVOS
-=========================
-
-Peça os ORIGINAIS ao Daniel — da galeria do celular dele ou do app onde
-editou. No WhatsApp, ele deve mandar como DOCUMENTO (clipe de papel ->
-Documento), nunca como vídeo: mandado como vídeo, o WhatsApp comprime e
-a qualidade cai.
-
-Baixar do Instagram é o último recurso: o Instagram recomprime e corta.
-
-Não use vídeo ou foto de banco de imagens aqui. Este site vende o
-trabalho DELE — imagem de outra pessoa apresentada como serviço dele é
-propaganda enganosa.
+Se ele trabalhar diferente, basta trocar o texto dessas duas respostas
+no index.html, na secao id="perguntas".

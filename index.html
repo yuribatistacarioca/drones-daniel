@@ -3,28 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Filmagem aérea com drone em São Sebastião e Ilhabela | Daniel Lima</title>
-<meta name="description" content="Vídeo aéreo que mostra o lugar inteiro: imóveis, eventos e produções em São Sebastião e Ilhabela. Drone FPV e convencional, dentro e fora. Orçamento sem compromisso.">
-<meta name="theme-color" content="#08090A">
-<link rel="canonical" href="https://exemplo.com.br/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23B4FF39' stroke-width='9' stroke-linecap='round' fill='none'%3E%3Cline x1='28' y1='28' x2='72' y2='72'/%3E%3Cline x1='72' y1='28' x2='28' y2='72'/%3E%3C/g%3E%3Cg stroke='%23F4F4F2' stroke-width='6' fill='none'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Ccircle cx='76' cy='24' r='13'/%3E%3Ccircle cx='24' cy='76' r='13'/%3E%3Ccircle cx='76' cy='76' r='13'/%3E%3C/g%3E%3C/svg%3E">
+<title>Daniel Drones — Filmagem aérea com drone FPV | São Sebastião e Ilhabela</title>
+<meta name="description" content="Filmagem aérea cinematográfica com drone FPV e convencional. Imobiliário, eventos e produções em São Sebastião e Ilhabela, Litoral Norte de SP.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="https://drones-daniel.vercel.app/">
+<link rel="icon" href="assets/favicon.jpg">
+<link rel="apple-touch-icon" href="assets/favicon.jpg">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="O lugar visto de um ângulo que ninguém alcança — Daniel Lima">
-<meta property="og:description" content="Drone FPV e convencional em São Sebastião e Ilhabela. Imóveis, eventos e produções.">
+<meta property="og:title" content="Daniel Drones — Produção audiovisual aérea">
+<meta property="og:description" content="FPV e convencional. Imobiliário, eventos e produções no Litoral Norte de SP.">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="assets/logo-rodape.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=9">
+
+<!-- Em linha, e no <head>, de propósito: o navegador restaura a posição
+     de rolagem antes de qualquer script com defer rodar. Feito lá
+     embaixo, a página abria no meio depois do preloader. -->
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org","@type":"ProfessionalService",
-  "name":"Daniel Lima — Filmagem aérea com drones",
-  "description":"Filmagem aérea com drone FPV e convencional para imóveis, eventos e produções.",
+  "name":"Daniel Drones — Produção audiovisual aérea",
+  "description":"Filmagem aérea com drone FPV e convencional para imobiliário, eventos e produções.",
   "areaServed":["São Sebastião","Ilhabela"],
   "address":{"@type":"PostalAddress","addressLocality":"São Sebastião","addressRegion":"SP","addressCountry":"BR"},
   "telephone":"+5512982186806",
@@ -35,465 +41,362 @@
 </head>
 <body>
 
-<!-- ============ PRELOADER ============ -->
+<!-- =========================================================
+     LOGO CROMADA — componente único, reaproveitado 3x
+     (preloader, header e rodapé) via <use>.
+
+     >>> PARA TROCAR PELO SEU SVG REAL <<<
+     Substitua apenas o conteúdo de <g id="marcaForma"> abaixo.
+     Mantenha: o id, o viewBox 0 0 120 120 e os atributos
+     fill="url(#cromo)" / stroke="url(#cromo)" nas formas —
+     é por eles que o efeito de metal entra.
+     ========================================================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- gradiente de cromo: o JS gira o ângulo conforme o cursor -->
+    <linearGradient id="cromo" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="1">
+      <stop class="c1" offset="0%"/>
+      <stop class="c2" offset="34%"/>
+      <stop class="c3" offset="52%"/>
+      <stop class="c4" offset="70%"/>
+      <stop class="c5" offset="100%"/>
+    </linearGradient>
+
+    <!-- faixa especular que varre a peça -->
+    <linearGradient id="varrida" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#fff" stop-opacity="0"/>
+      <stop offset="45%"  stop-color="#fff" stop-opacity="0"/>
+      <stop offset="50%"  stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="55%"  stop-color="#fff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- bisel: luz em cima, sombra embaixo -->
+    <filter id="bisel" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="3" specularConstant=".85"
+        specularExponent="22" lighting-color="#ffffff" result="luz">
+        <fePointLight x="-60" y="-90" z="150"/>
+      </feSpecularLighting>
+      <feComposite in="luz" in2="SourceAlpha" operator="in" result="luzCortada"/>
+      <feComposite in="SourceGraphic" in2="luzCortada" operator="arithmetic"
+        k1="0" k2="1" k3="1" k4="0"/>
+    </filter>
+
+    <!-- ======= TROQUE DAQUI ======= -->
+    <g id="marcaForma">
+      <!-- X biselado + 4 rotores: quadricóptero visto de cima -->
+      <path d="M34 34 L86 86 M86 34 L34 86"
+            stroke="url(#cromo)" stroke-width="13" stroke-linecap="round" fill="none"/>
+      <circle cx="28" cy="28" r="15" fill="none" stroke="url(#cromo)" stroke-width="7"/>
+      <circle cx="92" cy="28" r="15" fill="none" stroke="url(#cromo)" stroke-width="7"/>
+      <circle cx="28" cy="92" r="15" fill="none" stroke="url(#cromo)" stroke-width="7"/>
+      <circle cx="92" cy="92" r="15" fill="none" stroke="url(#cromo)" stroke-width="7"/>
+      <circle cx="60" cy="60" r="9" fill="url(#cromo)"/>
+    </g>
+    <!-- ======= ATÉ AQUI ======= -->
+  </defs>
+</svg>
+
+<!-- ============ TELA DE CARREGAMENTO ============
+     Só a marca "D". Ela entra, a luz varre o metal, e quando o site
+     está pronto ela some e a página aparece. Nada mais.
+     ============================================================= -->
 <div class="pre" id="pre" aria-hidden="true">
-  <svg class="pre__mk" viewBox="0 0 100 100" role="presentation">
-    <g class="mk-x"><line x1="28" y1="28" x2="72" y2="72"/><line x1="72" y1="28" x2="28" y2="72"/></g>
-    <g class="mk-r"><circle cx="24" cy="24" r="13"/><circle cx="76" cy="24" r="13"/><circle cx="24" cy="76" r="13"/><circle cx="76" cy="76" r="13"/></g>
-  </svg>
-  <span class="pre__nome">Daniel Lima</span>
+  <div class="pre__palco">
+    <figure class="cromo" id="preD">
+      <img src="assets/marca-pre.jpg" alt="" width="900" height="700">
+      <span class="cromo__luz"></span>
+    </figure>
+  </div>
 </div>
 
-<div class="textura" aria-hidden="true"></div>
-
-<header class="nav" id="nav">
-  <a class="nav__marca" href="#topo">
-    <svg class="mk" viewBox="0 0 100 100" aria-hidden="true">
-      <g class="mk-x"><line x1="28" y1="28" x2="72" y2="72"/><line x1="72" y1="28" x2="28" y2="72"/></g>
-      <g class="mk-r"><circle cx="24" cy="24" r="13"/><circle cx="76" cy="24" r="13"/><circle cx="24" cy="76" r="13"/><circle cx="76" cy="76" r="13"/></g>
-    </svg>
-    <span>Daniel Lima</span>
+<!-- ============ HEADER FIXO (vidro) ============ -->
+<header class="topo" id="topo">
+  <a class="topo__marca" href="#inicio">
+    <img src="assets/logo-topo.png" alt="Daniel Drones — Produção audiovisual aérea"
+         width="680" height="150">
   </a>
-  <a class="btn btn--sm nav__cta" data-wa data-msg="Olá, Daniel! Vim pelo site e queria falar com você." href="#orcamento">Falar comigo</a>
+
+  <nav class="topo__nav" aria-label="Seções">
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#perguntas">Perguntas</a>
+  </nav>
+
+  <a class="btn btn--linha" data-wa data-msg="Olá, Daniel! Vim pelo site e quero um orçamento." href="#orcamento">Solicitar orçamento</a>
 </header>
 
-<main id="topo">
+<main id="inicio">
 
 <!-- ============ 1 · HERO ============ -->
 <section class="hero">
   <figure class="midia hero__fundo">
-    <video src="assets/hero-loop.mp4" poster="assets/hero-loop.jpg" muted loop playsinline preload="none"></video>
-    <figcaption>hero-loop.mp4</figcaption>
+    <!-- >>> SEU VÍDEO DE FUNDO AQUI: assets/showreel.mp4 (mudo, loop) <<< -->
+    <video src="assets/showreel.mp4" poster="assets/showreel.jpg" muted loop playsinline preload="none"></video>
+    <figcaption>showreel.mp4</figcaption>
   </figure>
 
   <div class="hero__txt">
-    <p class="olho" data-reveal>São Sebastião e Ilhabela · Litoral Norte SP</p>
-    <h1 class="hero__h1" data-reveal>O lugar visto de um ângulo que <em>ninguém alcança.</em></h1>
-    <p class="hero__sub" data-reveal>Eu filmo imóveis, eventos e produções com drone FPV e convencional. Dentro e fora, no Litoral Norte.</p>
-    <a class="btn btn--lg" data-wa data-msg="Olá, Daniel! Vim pelo site e quero um orçamento de filmagem aérea." href="#orcamento" data-reveal>Quero um orçamento</a>
-    <p class="hero__nota" data-reveal>Falo direto com você, sem intermediário · Todos os dias, das 9h às 22h59</p>
+    <p class="olho" data-rev>São Sebastião · Ilhabela · Litoral Norte SP</p>
+    <h1 class="hero__h1" data-rev>O lugar visto de um ângulo que ninguém alcança.</h1>
+    <p class="hero__sub" data-rev>Filmagem aérea cinematográfica com drone FPV e convencional, para imobiliário, eventos e produções.</p>
+
+    <div class="hero__acoes" data-rev>
+      <a class="btn btn--solido" data-wa data-msg="Olá, Daniel! Vim pelo site e quero um orçamento de filmagem aérea." href="#orcamento">Solicitar orçamento</a>
+      <button class="btn btn--linha btn--play" id="abrirShowreel" type="button">
+        <span class="btn__play" aria-hidden="true"></span> Ver showreel
+      </button>
+    </div>
   </div>
+
+  <span class="hero__rolar" aria-hidden="true">rolar</span>
 </section>
 
-<!-- ============ 2 · DOR ============ -->
-<section class="sec sec--alt sec--dor sec--brasa">
-  <div class="wrap">
-    <p class="olho" data-reveal>O problema</p>
-    <h2 class="h2" data-reveal>Faltar imagem não é o problema. O problema é imagem que não vende.</h2>
-    <p class="lead" data-reveal>Quem me procura quase sempre já contratou drone antes. E quase sempre recebeu a mesma coisa: arquivos bonitos que nunca viraram um vídeo.</p>
-
-    <ul class="dores">
-      <li data-reveal><b>Chegaram 40 arquivos e nenhum vídeo.</b> Alguém da sua equipe virou editor sem querer, e o material morreu dentro de uma pasta.</li>
-      <li data-reveal><b>A casa aparece, o endereço não.</b> O que faz marcar visita é a vista, a distância até a praia e a rua de acesso — e nada disso cabe em uma foto de sala.</li>
-      <li data-reveal><b>O drone parou na porta.</b> O interior é onde a decisão acontece, e ficou de fora porque o equipamento não entrava.</li>
-      <li data-reveal><b>Ficaram de avisar.</b> Sem prazo combinado, o material chega quando o anúncio já esfriou ou a festa já passou.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ 3 · PROVA ============ -->
+<!-- ============ 2 · TRABALHOS (carrossel de nichos) ============
+     Cada nicho é uma porta: capa, o ganho em duas linhas e o botão.
+     Abrir um nicho troca a coleção mostrada logo abaixo.
+     ============================================================= -->
 <section class="sec" id="trabalhos">
   <div class="wrap">
-    <p class="olho" data-reveal>Trabalhos</p>
-    <h2 class="h2" data-reveal>Julgue pelo material, não pela promessa.</h2>
-    <p class="lead" data-reveal>Tudo aqui é voo meu. Arraste para o lado.</p>
+    <p class="olho" data-rev>Trabalhos</p>
+    <h2 class="h2" data-rev>Escolha o seu caso.</h2>
   </div>
 
-  <div class="galeria">
-    <div class="galeria__trilho">
-      <figure class="midia quadro">
-        <video src="assets/video-01.mp4" poster="assets/video-01.jpg" muted loop playsinline preload="none"></video>
-        <figcaption>video-01.mp4</figcaption>
-        <figcaption class="quadro__leg">FPV · travessia contínua</figcaption>
-      </figure>
-      <figure class="midia quadro">
-        <video src="assets/video-02.mp4" poster="assets/video-02.jpg" muted loop playsinline preload="none"></video>
-        <figcaption>video-02.mp4</figcaption>
-        <figcaption class="quadro__leg">Imóvel · o terreno inteiro</figcaption>
-      </figure>
-      <figure class="midia quadro">
-        <video src="assets/video-03.mp4" poster="assets/video-03.jpg" muted loop playsinline preload="none"></video>
-        <figcaption>video-03.mp4</figcaption>
-        <figcaption class="quadro__leg">Evento · abertura</figcaption>
-      </figure>
-      <figure class="midia quadro">
-        <video src="assets/video-04.mp4" poster="assets/video-04.jpg" muted loop playsinline preload="none"></video>
-        <figcaption>video-04.mp4</figcaption>
-        <figcaption class="quadro__leg">Indoor · plano sem corte</figcaption>
-      </figure>
-      <figure class="midia quadro">
-        <video src="assets/video-05.mp4" poster="assets/video-05.jpg" muted loop playsinline preload="none"></video>
-        <figcaption>video-05.mp4</figcaption>
-        <figcaption class="quadro__leg">Costa · plano aberto</figcaption>
-      </figure>
-      <figure class="midia quadro">
-        <video src="assets/video-06.mp4" poster="assets/video-06.jpg" muted loop playsinline preload="none"></video>
-        <figcaption>video-06.mp4</figcaption>
-        <figcaption class="quadro__leg">Produção · plano de apoio</figcaption>
-      </figure>
-    </div>
-  </div>
-  <p class="galeria__dica">arraste para o lado</p>
-
-  <div class="wrap">
-    <a class="btn" data-wa data-msg="Olá, Daniel! Vim pelo site. Vi seus trabalhos e quero um vídeo assim." href="#orcamento" data-reveal>Quero um vídeo assim</a>
-  </div>
-</section>
-
-<!-- ============ 4 · ANÁLISE ============
-     Gráfico honesto: nenhuma estatística de mercado, nenhum "+320%".
-     A barra é a contagem da própria lista ao lado — quem olha confere
-     na hora. Número inventado sobre resultado de cliente é propaganda
-     enganosa, e quem responde é o Daniel.
-     ============================================================= -->
-<section class="sec sec--alt sec--brasa-e" id="analise">
-  <div class="wrap">
-    <p class="olho" data-reveal>A conta</p>
-    <h2 class="h2" data-reveal>Uma foto mostra o lugar. Do alto, aumenta o desejo de ir até ele.</h2>
-    <p class="lead" data-reveal>Este é o tamanho da área que entra em uma única imagem minha: o terreno, a vizinhança e o caminho até a praia, tudo de uma vez.</p>
-
-    <div class="contador" data-reveal>
-      <p class="contador__num"><span data-contar="16000" data-formato="milhar">0</span><span class="contador__un">m²</span></p>
-      <p class="contador__leg">é o que aparece em uma imagem só, quando ela é feita do alto.</p>
-      <p class="contador__fonte">Conta feita para voo a 100 m de altura com lente grande-angular: a imagem cobre cerca de 180 m por 90 m. Não é estatística de mercado, é geometria — dá para conferir.</p>
-    </div>
-
-    <div class="analise">
-      <article class="col" data-reveal>
-        <header class="col__topo">
-          <h3>Foto do chão</h3>
-          <p class="col__conta"><span data-contar="3">0</span><small>de 8</small></p>
-        </header>
-        <div class="barra"><span class="barra__fill" data-barra="37"></span></div>
-        <ul class="itens">
-          <li class="tem">A construção</li>
-          <li class="tem">Os cômodos</li>
-          <li class="tem">O acabamento</li>
-          <li class="nao">O tamanho real do lote</li>
-          <li class="nao">A vista de cima</li>
-          <li class="nao">A distância até a praia</li>
-          <li class="nao">O que existe em volta</li>
-          <li class="nao">Por onde se chega</li>
-        </ul>
-      </article>
-
-      <article class="col col--forte" data-reveal>
-        <header class="col__topo">
-          <h3>Vídeo aéreo</h3>
-          <p class="col__conta"><span data-contar="8">0</span><small>de 8</small></p>
-        </header>
-        <div class="barra"><span class="barra__fill barra__fill--forte" data-barra="100"></span></div>
-        <ul class="itens">
-          <li class="tem">A construção</li>
-          <li class="tem">Os cômodos</li>
-          <li class="tem">O acabamento</li>
-          <li class="tem">O tamanho real do lote</li>
-          <li class="tem">A vista de cima</li>
-          <li class="tem">A distância até a praia</li>
-          <li class="tem">O que existe em volta</li>
-          <li class="tem">Por onde se chega</li>
-        </ul>
-      </article>
-    </div>
-
-    <p class="analise__nota" data-reveal>Isto não é estatística de mercado — é a conta do que aparece em cada formato, item por item, na lista acima. Confira você mesmo.</p>
-
-    <!-- =========================================================
-         Números REAIS, lidos do perfil @drones_daniel.
-         A altura de cada barra é proporcional ao próprio número
-         (base: 49.200). Se algum valor mudar, atualize os dois:
-         data-contar e --h (valor ÷ 49200).
-         ========================================================= -->
-    <!-- =========================================================
-         Um número só, e de propósito. A versão anterior tinha quatro
-         barras (evento em 49 mil, os outros perto de 5 mil) e dizia ao
-         corretor que vídeo de imóvel não engaja — desqualificava três
-         dos quatro serviços. O número é sobre o nível do plano, não
-         sobre a categoria do trabalho.
-         Valor real, conferido no perfil @drones_daniel.
-         ========================================================= -->
-    <div class="viral" id="engaja" data-reveal>
-      <p class="viral__num"><span data-contar="49200" data-formato="milhar">0</span></p>
-      <span class="viral__linha"></span>
-      <p class="viral__leg">visualizações em um único vídeo meu.</p>
-      <p class="viral__nota">Não é sobre o tipo de trabalho. É sobre o plano estar bem feito: quando a imagem prende, a pessoa assiste até o fim e manda para alguém. Qualquer serviço desta página é filmado com esse mesmo padrão.</p>
-      <a class="lnk" href="https://www.instagram.com/drones_daniel/" target="_blank" rel="noopener">Conferir no meu perfil · @drones_daniel</a>
-    </div>
-    <a class="btn" data-wa data-msg="Olá, Daniel! Vim pelo site. Queria entender o que dá para fazer no meu caso." href="#orcamento" data-reveal>Ver o que dá para fazer no meu caso</a>
-  </div>
-</section>
-
-<!-- ============ FAIXA DE MÍDIA 1 ============ -->
-<figure class="midia faixa">
-  <video src="assets/faixa-01.mp4" poster="assets/faixa-01.jpg" muted loop playsinline preload="none"></video>
-  <figcaption>faixa-01.mp4</figcaption>
-  <figcaption class="faixa__leg">São Sebastião, do alto</figcaption>
-</figure>
-
-<!-- ============ 5 · DIFERENCIAIS ============ -->
-<section class="sec">
-  <div class="wrap">
-    <p class="olho" data-reveal>Como eu trabalho</p>
-    <h2 class="h2" data-reveal>Três decisões que mudam o resultado.</h2>
-
-    <div class="pilares">
-      <article class="pilar" data-reveal>
-        <span class="pilar__n">01</span>
-        <h3>Os dois voos no mesmo atendimento</h3>
-        <p>O FPV é o plano que prende: atravessa, mergulha e não corta. O convencional é o que explica: abre e mostra onde o lugar fica. Vídeo com só um dos dois fica pela metade — comigo você não precisa chamar duas pessoas para ter os dois.</p>
-      </article>
-      <article class="pilar" data-reveal>
-        <span class="pilar__n">02</span>
-        <h3>O interior entra no vídeo</h3>
-        <p>Meu drone menor cruza portas e corredores e percorre o espaço inteiro sem corte. Restaurante, obra, galpão, loja — nada fica na porta.</p>
-      </article>
-      <article class="pilar" data-reveal>
-        <span class="pilar__n">03</span>
-        <h3>Preço e prazo antes, não depois</h3>
-        <p>Valor, data, local e entrega fechados na conversa. Você aprova tudo antes de eu tirar o drone do chão.</p>
-      </article>
-    </div>
-
-    <a class="btn" data-wa data-msg="Olá, Daniel! Vim pelo site e queria conversar sobre um trabalho." href="#orcamento" data-reveal>Tirar minhas dúvidas</a>
-  </div>
-</section>
-
-<!-- ============ 6 · COMO FUNCIONA ============ -->
-<section class="sec sec--alt">
-  <div class="wrap">
-    <p class="olho" data-reveal>Como funciona</p>
-    <h2 class="h2" data-reveal>Do primeiro "oi" ao vídeo na sua mão.</h2>
-
-    <ol class="passos">
-      <li class="passo" data-reveal>
-        <span class="passo__n">01</span>
-        <h3>Você me conta o que precisa</h3>
-        <p>O que quer filmar, em que cidade e mais ou menos quando. Se ainda não souber qual tipo de voo serve, essa é a primeira coisa que eu resolvo com você — sem custo.</p>
-      </li>
-      <li class="passo" data-reveal>
-        <span class="passo__n">02</span>
-        <h3>Eu fecho tudo antes</h3>
-        <p>Valor, data, local e prazo de entrega. Você aprova antes de qualquer coisa ser gravada.</p>
-      </li>
-      <li class="passo" data-reveal>
-        <span class="passo__n">03</span>
-        <h3>Eu voo e entrego</h3>
-        <p>No dia marcado o voo acontece conforme o combinado, e o material chega no prazo que acertamos.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ 7 · SERVIÇOS ============ -->
-<section class="sec sec--brasa" id="servicos">
-  <div class="wrap">
-    <p class="olho" data-reveal>Serviços</p>
-    <h2 class="h2" data-reveal>Escolha o seu caso.</h2>
-
-    <div class="servicos">
-      <article class="servico" data-reveal>
-        <figure class="midia servico__midia">
-          <video src="assets/servico-imovel.mp4" poster="assets/servico-imovel.jpg" muted loop playsinline preload="none"></video>
-          <figcaption>servico-imovel.mp4</figcaption>
+  <div class="carrossel" id="carrossel">
+    <div class="carrossel__pista" id="pista">
+      <article class="nicho is-ativo" data-nicho="imobiliario" data-i="0">
+        <figure class="midia nicho__capa">
+          <img src="assets/nicho-imobiliario.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+          <figcaption>nicho-imobiliario.jpg</figcaption>
         </figure>
-        <div class="servico__txt">
-          <h3>Imóveis e pousadas</h3>
-          <p>Casa, terreno, pousada, condomínio. De cima, quem assiste entende em oito segundos o que levaria uma visita inteira para explicar: onde fica, o que tem em volta e quanto falta até a praia.</p>
-          <a class="lnk" data-wa data-msg="Olá, Daniel! Vim pelo site e quero filmar um imóvel." href="#orcamento">Quero filmar meu imóvel</a>
+        <div class="nicho__txt">
+          <h3>Imobiliário</h3>
+          <p>Não mostre só o imóvel, mostre o estilo de vida. Quem vê o voo já sabe que vale o preço.</p>
+          <button class="btn btn--linha nicho__btn" type="button">Ver trabalhos de imobiliário</button>
         </div>
       </article>
-
-      <article class="servico" data-reveal>
-        <figure class="midia servico__midia">
-          <video src="assets/servico-evento.mp4" poster="assets/servico-evento.jpg" muted loop playsinline preload="none"></video>
-          <figcaption>servico-evento.mp4</figcaption>
+      <article class="nicho" data-nicho="eventos" data-i="1">
+        <figure class="midia nicho__capa">
+          <img src="assets/nicho-eventos.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+          <figcaption>nicho-eventos.jpg</figcaption>
         </figure>
-        <div class="servico__txt">
+        <div class="nicho__txt">
           <h3>Eventos</h3>
-          <p>Casamento, festa, show, inauguração. O plano aéreo costuma ser a abertura do vídeo e o trecho que mais roda depois — é o pedaço que as pessoas mandam umas para as outras.</p>
-          <a class="lnk" data-wa data-msg="Olá, Daniel! Vim pelo site e quero filmar um evento." href="#orcamento">Quero filmar meu evento</a>
+          <p>A noite dura algumas horas, o voo roda o ano inteiro. Cada visualização é um cliente, patrocinador ou convidado para o seu próximo evento.</p>
+          <button class="btn btn--linha nicho__btn" type="button">Ver trabalhos de eventos</button>
         </div>
       </article>
-
-      <article class="servico" data-reveal>
-        <figure class="midia servico__midia">
-          <video src="assets/servico-producao.mp4" poster="assets/servico-producao.jpg" muted loop playsinline preload="none"></video>
-          <figcaption>servico-producao.mp4</figcaption>
+      <article class="nicho" data-nicho="producoes" data-i="2">
+        <figure class="midia nicho__capa">
+          <img src="assets/nicho-producoes.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+          <figcaption>nicho-producoes.jpg</figcaption>
         </figure>
-        <div class="servico__txt">
+        <div class="nicho__txt">
           <h3>Produções</h3>
-          <p>Clipe, campanha, institucional. Eu entro como mais uma câmera da equipe, com os planos que o roteiro pediu e no formato que a edição precisa receber.</p>
-          <a class="lnk" data-wa data-msg="Olá, Daniel! Vim pelo site. Preciso de drone para uma produção." href="#orcamento">Preciso de drone na minha produção</a>
-        </div>
-      </article>
-
-      <article class="servico" data-reveal>
-        <figure class="midia servico__midia">
-          <video src="assets/servico-indoor.mp4" poster="assets/servico-indoor.jpg" muted loop playsinline preload="none"></video>
-          <figcaption>servico-indoor.mp4</figcaption>
-        </figure>
-        <div class="servico__txt">
-          <h3>Ambientes internos</h3>
-          <p>Restaurante, obra, galpão, loja. Um plano só atravessa o espaço inteiro e mostra o lugar do jeito que a pessoa andaria por ele — sem corte e sem ponto cego.</p>
-          <a class="lnk" data-wa data-msg="Olá, Daniel! Vim pelo site e quero filmar um ambiente interno." href="#orcamento">Quero filmar meu espaço</a>
+          <p>Rasantes e mergulhos que fazem o público parar de rolar a tela. Sua marca com cara de grande produção.</p>
+          <button class="btn btn--linha nicho__btn" type="button">Ver planos aéreos</button>
         </div>
       </article>
     </div>
   </div>
-</section>
 
-<!-- ============ FAIXA DE MÍDIA 2 ============ -->
-<figure class="midia faixa">
-  <video src="assets/faixa-02.mp4" poster="assets/faixa-02.jpg" muted loop playsinline preload="none"></video>
-  <figcaption>faixa-02.mp4</figcaption>
-  <figcaption class="faixa__leg">Ilhabela · voo convencional</figcaption>
-</figure>
+  <div class="wrap carrossel__base">
+    <div class="pontos" id="pontos" role="tablist" aria-label="Nichos"></div>
+    <div class="setas">
+      <button class="seta" id="ant" type="button" aria-label="Anterior">&#8592;</button>
+      <button class="seta" id="prox" type="button" aria-label="Próximo">&#8594;</button>
+    </div>
+  </div>
 
-<!-- ============ 8 · QUEM SOU EU ============ -->
-<section class="sec sec--brasa-e" id="sobre">
-  <div class="wrap quem">
-    <figure class="midia quem__foto">
-      <video src="assets/daniel.mp4" poster="assets/daniel.jpg" muted loop playsinline preload="none"></video>
-      <figcaption>daniel.jpg</figcaption>
-    </figure>
-
-    <div class="quem__txt">
-      <p class="olho" data-reveal>Quem sou eu</p>
-      <h2 class="h2" data-reveal>Daniel Lima. Eu piloto, eu filmo, eu entrego.</h2>
-
-      <p class="quem__p" data-reveal>Moro em São Sebastião e voo no Litoral Norte. Trabalho com dois equipamentos: o FPV, pilotado com óculos em primeira pessoa, e o convencional, estabilizado, para os planos abertos. Filmo dentro e fora — eventos, imóveis, produções e o que mais precisar de altura.</p>
-
-      <p class="quem__p" data-reveal>Quem fala com você aqui sou eu. Não tem atendente, não tem central e não tem proposta genérica: eu escuto o que você precisa, digo se vale a pena e mando o valor antes de marcar qualquer coisa.</p>
-
-      <!-- =========================================================
-           PARA O YURI — NÃO PUBLIQUE ASSIM
-           Este bloco é o único do site sem texto pronto, e é de
-           propósito: escrever a história de uma pessoa real sem falar
-           com ela é inventar. Faça estas perguntas ao Daniel e me mande
-           as respostas que eu escrevo o parágrafo em minutos. Depois é
-           só apagar esta caixa inteira.
-           ========================================================= -->
-      <div class="briefing" data-reveal>
-        <p><b>Falta o parágrafo pessoal do Daniel.</b> Pergunte a ele:</p>
-        <ol>
-          <li>Há quanto tempo você voa, e como começou?</li>
-          <li>Que equipamento você usa hoje (modelo do FPV e do convencional)?</li>
-          <li>Qual foi o trabalho de que você mais se orgulha até agora?</li>
-          <li>O que você faz que a maioria dos pilotos da região não faz?</li>
-        </ol>
-        <p>Assim que tiver as respostas, este bloco vira o terceiro parágrafo e some daqui.</p>
+  <!-- O album fica fechado. Abre como uma pagina dentro do site quando a
+       pessoa clica em "Ver trabalhos de ..." no cartao do nicho. -->
+  <div class="album" id="album" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="albumNome">
+    <div class="album__topo">
+      <div class="wrap album__topo-in">
+        <button class="album__voltar" id="albumVoltar" type="button">&#8592; Voltar</button>
+        <p class="album__rotulo"><span id="albumNome">Imobiliário</span> <em id="albumQtd"></em></p>
       </div>
-
-      <a class="btn" data-wa data-msg="Olá, Daniel! Vim pelo site e queria falar com você." href="#orcamento" data-reveal>Falar comigo agora</a>
+    </div>
+    <div class="album__corpo">
+      <div class="wrap">
+        <div class="grade" id="grade">
+    <article class="obra obra--larga" data-cat="imobiliario" data-video="assets/work-01.mp4" data-titulo="Casa em Ilhabela">
+      <figure class="midia obra__midia">
+        <video src="assets/work-01.mp4" poster="assets/work-01.jpg" muted loop playsinline preload="none"></video>
+        <figcaption>work-01.mp4</figcaption>
+      </figure>
+      <div class="obra__info"><h3>Casa em Ilhabela</h3><span>Ilhabela</span></div>
+    </article>
+    <article class="obra" data-cat="imobiliario" data-video="assets/work-02.mp4" data-titulo="Tour de condomínio">
+      <figure class="midia obra__midia">
+        <video src="assets/work-02.mp4" poster="assets/work-02.jpg" muted loop playsinline preload="none"></video>
+        <figcaption>work-02.mp4</figcaption>
+      </figure>
+      <div class="obra__info"><h3>Tour de condomínio</h3><span>FPV</span></div>
+    </article>
+    <article class="obra" data-cat="eventos" data-video="assets/work-03.mp4" data-titulo="Casamento na praia">
+      <figure class="midia obra__midia">
+        <video src="assets/work-03.mp4" poster="assets/work-03.jpg" muted loop playsinline preload="none"></video>
+        <figcaption>work-03.mp4</figcaption>
+      </figure>
+      <div class="obra__info"><h3>Casamento na praia</h3><span>Evento</span></div>
+    </article>
+    <article class="obra" data-cat="eventos" data-video="assets/work-04.mp4" data-titulo="Festa vista de cima">
+      <figure class="midia obra__midia">
+        <video src="assets/work-04.mp4" poster="assets/work-04.jpg" muted loop playsinline preload="none"></video>
+        <figcaption>work-04.mp4</figcaption>
+      </figure>
+      <div class="obra__info"><h3>Festa vista de cima</h3><span>Evento</span></div>
+    </article>
+    <article class="obra" data-cat="eventos" data-video="assets/work-07.mp4" data-titulo="Show ao vivo">
+      <figure class="midia obra__midia">
+        <video src="assets/work-07.mp4" poster="assets/work-07.jpg" muted loop playsinline preload="none"></video>
+        <figcaption>work-07.mp4</figcaption>
+      </figure>
+      <div class="obra__info"><h3>Show ao vivo</h3><span>Evento</span></div>
+    </article>
+    <article class="obra" data-cat="producoes" data-video="assets/work-05.mp4" data-titulo="Pôr do sol no litoral">
+      <figure class="midia obra__midia">
+        <video src="assets/work-05.mp4" poster="assets/work-05.jpg" muted loop playsinline preload="none"></video>
+        <figcaption>work-05.mp4</figcaption>
+      </figure>
+      <div class="obra__info"><h3>Pôr do sol no litoral</h3><span>Aéreo</span></div>
+    </article>
+    <article class="obra obra--larga" data-cat="producoes" data-video="assets/work-06.mp4" data-titulo="Recifes e mar aberto">
+      <figure class="midia obra__midia">
+        <video src="assets/work-06.mp4" poster="assets/work-06.jpg" muted loop playsinline preload="none"></video>
+        <figcaption>work-06.mp4</figcaption>
+      </figure>
+      <div class="obra__info"><h3>Recifes e mar aberto</h3><span>Aéreo</span></div>
+    </article>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 9 · ÁREA DE ATENDIMENTO ============ -->
-<section class="sec sec--alt" id="area">
+<!-- ============ 3 · SERVIÇOS ============ -->
+<section class="sec sec--linha" id="servicos">
   <div class="wrap">
-    <p class="olho" data-reveal>Onde eu atendo</p>
-    <h2 class="h2" data-reveal>São Sebastião <em>e Ilhabela.</em></h2>
-  </div>
+    <p class="olho" data-rev>Especialidades</p>
+    <h2 class="h2" data-rev>Quatro frentes.</h2>
 
-  <div class="mapa" data-reveal>
-    <iframe class="mapa__frame"
-      title="Mapa: São Sebastião e Ilhabela"
-      src="https://www.google.com/maps?q=S%C3%A3o%20Sebasti%C3%A3o%20-%20SP&z=10&output=embed"
-      loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-  </div>
-
-  <div class="wrap">
-    <dl class="ficha" data-reveal>
-      <div><dt>Onde eu moro</dt><dd>São Sebastião — Litoral Norte, SP</dd></div>
-      <div><dt>Também atendo</dt><dd>Ilhabela</dd></div>
-      <div><dt>Horário</dt><dd>Todos os dias, das 9h às 22h59</dd></div>
-      <div><dt>Meu perfil</dt><dd><a class="lnk" href="https://www.instagram.com/drones_daniel/" target="_blank" rel="noopener">@drones_daniel</a></dd></div>
-    </dl>
-    <p class="nota" data-reveal>Outra cidade do Litoral Norte? Me pergunte — depende da data e da logística.</p>
-  </div>
-</section>
-
-<!-- ============ 10 · FAQ ============ -->
-<section class="sec" id="faq">
-  <div class="wrap">
-    <p class="olho" data-reveal>Dúvidas</p>
-    <h2 class="h2" data-reveal>O que me perguntam antes de fechar.</h2>
-
-    <div class="faq" data-reveal>
-      <details class="q"><summary>Quanto custa?</summary>
-        <p>Não tenho tabela fixa, e é proposital: o valor depende do tipo de gravação, do local, da duração e de quantos tipos de voo entram. Um casamento de dia inteiro e um vídeo de terreno não custam igual. Me diga o que precisa e eu mando valor e prazo antes de você marcar qualquer coisa.</p></details>
-
-      <details class="q"><summary>Vale a pena para um imóvel simples?</summary>
-        <p>Depende menos do imóvel e mais do entorno. No litoral, boa parte do valor está fora da construção: a vista, a distância até a praia, a rua de acesso. Se é isso que vende o seu, o plano aéreo mostra justamente o que a foto de ambiente não alcança. Se eu achar que não vale, eu digo na conversa.</p></details>
-
-      <details class="q"><summary>Qual a diferença entre FPV e convencional?</summary>
-        <p>O convencional é estabilizado, lento e limpo: mostra o lugar inteiro e situa quem assiste. O FPV eu piloto em primeira pessoa, com óculos — mergulha, atravessa vãos e faz o plano contínuo, sem corte. A maior parte dos vídeos fica melhor com os dois.</p></details>
-
-      <details class="q"><summary>Dá para filmar dentro de ambientes fechados?</summary>
-        <p>Sim. Uso um drone menor que atravessa portas e corredores e percorre o espaço inteiro em um plano só — restaurante, obra, galpão, loja.</p></details>
-
-      <details class="q"><summary>Em quanto tempo eu recebo o material?</summary>
-        <p>O prazo eu acerto com você antes da gravação, junto com data e local, conforme o tamanho do trabalho. Você sabe a data de entrega antes de o drone sair do chão.</p></details>
-
-      <details class="q"><summary>Quais cidades você atende?</summary>
-        <p>São Sebastião e Ilhabela. Para outras cidades do Litoral Norte, vale perguntar — depende da data e da logística.</p></details>
+    <div class="cards" id="frentes">
+      <article class="card" data-frente>
+        <span class="mira" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="card__n" data-alvo="01">01</span>
+        <h3>FPV cinematográfico</h3>
+        <p>Pilotado em primeira pessoa, com óculos. Mergulha, atravessa vãos e entrega o plano contínuo — sem corte, do começo ao fim.</p>
+      </article>
+      <article class="card" data-frente>
+        <span class="mira" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="card__n" data-alvo="02">02</span>
+        <h3>Imobiliário de alto padrão</h3>
+        <p>De cima aparece o que a foto de ambiente não alcança: o lote inteiro, a vista, o que existe em volta e a distância até a praia.</p>
+      </article>
+      <article class="card" data-frente>
+        <span class="mira" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="card__n" data-alvo="03">03</span>
+        <h3>Eventos</h3>
+        <p>Casamento, show, festa, inauguração. O plano aéreo abre o vídeo e costuma ser o trecho que mais circula depois.</p>
+      </article>
+      <article class="card" data-frente>
+        <span class="mira" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="card__n" data-alvo="04">04</span>
+        <h3>Indoor e produções</h3>
+        <p>Drone pequeno que cruza portas e corredores, e diária de drone integrada à equipe, no formato que a edição precisa receber.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ============ 11 · CTA FINAL + FORMULÁRIO ============ -->
-<section class="sec sec--cta" id="orcamento">
-  <figure class="midia cta__fundo">
-    <video src="assets/cta-fundo.mp4" poster="assets/cta-fundo.jpg" muted loop playsinline preload="none"></video>
-    <figcaption>cta-fundo.mp4</figcaption>
-  </figure>
+<!-- ============ 4 · AUTORIDADE ============ -->
+<section class="sec" id="sobre">
+  <div class="wrap autoridade">
+    <div class="autoridade__txt">
+      <p class="olho" data-rev>Quem pilota</p>
+      <h2 class="h2" data-rev>Daniel Lima.</h2>
+      <p class="lead" data-rev>Moro em São Sebastião e voo no Litoral Norte. Trabalho com dois equipamentos — o FPV, pilotado com óculos, e o convencional, estabilizado, para os planos abertos. Quem fala com você aqui sou eu: sem atendente e sem intermediário.</p>
 
-  <div class="wrap cta__txt">
-    <p class="olho" data-reveal>Orçamento</p>
-    <h2 class="h2" data-reveal>Me conte o que você quer filmar.</h2>
-    <p class="lead" data-reveal>Quatro campos, e a conversa chega pronta no meu WhatsApp. Eu mando valor e prazo antes de você marcar qualquer coisa.</p>
+      <!-- O Instagram e a unica prova real que existe hoje: trabalho
+           publicado, com data e com publico. Por isso fica em destaque. -->
+      <a class="insta" href="https://www.instagram.com/drones_daniel/" target="_blank" rel="noopener" data-rev>
+        <span class="insta__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="insta__txt">
+          <b>@drones_daniel</b>
+          <em>Veja os voos mais recentes no Instagram</em>
+        </span>
+        <span class="insta__seta" aria-hidden="true">&#8599;</span>
+      </a>
 
-    <form class="form" id="form" novalidate data-reveal>
+      <figure class="midia autoridade__foto" data-rev>
+        <!-- >>> FOTO DO DANIEL AQUI: assets/daniel.jpg <<< -->
+        <img src="assets/daniel.jpg" alt="Daniel Lima" loading="lazy" decoding="async">
+        <figcaption>daniel.jpg</figcaption>
+      </figure>
+
+      <a class="btn btn--linha" data-wa data-msg="Olá, Daniel! Vim pelo site e queria falar com você." href="#orcamento" data-rev>Falar comigo</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 5 · ORÇAMENTO ============ -->
+<section class="sec sec--linha" id="orcamento">
+  <div class="wrap orc">
+    <div class="orc__txt">
+      <p class="olho" data-rev>Orçamento</p>
+      <h2 class="h2" data-rev>Conte o que você quer filmar.</h2>
+      <p class="lead" data-rev>Quatro campos e a conversa chega pronta no meu WhatsApp. Mando valor e prazo antes de você marcar qualquer coisa.</p>
+      <p class="orc__contato" data-rev>
+        <a class="lnk" data-wa data-msg="Olá, Daniel! Vim pelo site.">WhatsApp (12) 98218-6806</a><br>
+        <a class="lnk" href="https://www.instagram.com/drones_daniel/" target="_blank" rel="noopener">@drones_daniel</a>
+      </p>
+    </div>
+
+    <form class="form" id="form" novalidate data-rev>
       <div class="campo">
         <label for="fNome">Nome</label>
-        <input id="fNome" name="nome" type="text" autocomplete="name" required placeholder="Como devo te chamar">
+        <input id="fNome" type="text" autocomplete="name" required placeholder="Como devo te chamar">
       </div>
-
       <div class="campo">
-        <label for="fTipo">O que filmar</label>
-        <select id="fTipo" name="tipo" required>
+        <label for="fTipo">Tipo de projeto</label>
+        <select id="fTipo" required>
           <option value="">Selecione</option>
-          <option>Imóvel (casa, terreno, pousada, condomínio)</option>
+          <option>Imobiliário (casa, terreno, pousada, condomínio)</option>
           <option>Evento (casamento, festa, show, inauguração)</option>
           <option>Produção (clipe, campanha, institucional)</option>
           <option>Ambiente interno (restaurante, obra, loja)</option>
           <option>Ainda não sei, quero orientação</option>
         </select>
       </div>
-
       <div class="campo">
-        <label for="fCidade">Cidade</label>
-        <select id="fCidade" name="cidade" required>
+        <label for="fLocal">Local</label>
+        <select id="fLocal" required>
           <option value="">Selecione</option>
           <option>São Sebastião</option>
           <option>Ilhabela</option>
           <option>Outra cidade do Litoral Norte</option>
         </select>
       </div>
-
       <div class="campo">
         <label for="fData">Quando</label>
-        <input id="fData" name="data" type="text" placeholder="14 de setembro, ou ainda sem data">
+        <input id="fData" type="text" placeholder="14 de setembro, ou ainda sem data">
       </div>
-
       <div class="campo campo--full">
-        <label for="fObs">Detalhes <span>(opcional)</span></label>
-        <textarea id="fObs" name="obs" rows="3" placeholder="O que ajudar a entender o trabalho"></textarea>
+        <label for="fObs">Mensagem <span>(opcional)</span></label>
+        <textarea id="fObs" rows="3" placeholder="O que ajudar a entender o trabalho"></textarea>
       </div>
-
       <p class="form__erro" id="formErro" role="alert" hidden></p>
-      <button class="btn btn--lg form__btn" type="submit">Enviar no WhatsApp</button>
+      <button class="btn btn--solido form__btn" type="submit">Enviar no WhatsApp</button>
       <p class="form__nota">Nada é enviado por aqui. A mensagem é montada e aberta no WhatsApp para você conferir antes de mandar.</p>
     </form>
   </div>
@@ -501,18 +404,130 @@
 
 </main>
 
-<footer class="rod">
+<!-- ============ 6 · PERGUNTAS ============ -->
+<section class="sec sec--linha" id="perguntas">
   <div class="wrap">
-    <p class="rod__nome">Daniel Lima de Jesus</p>
-    <p class="rod__spec">Filmagem aérea com drones · FPV e convencional · São Sebastião e Ilhabela</p>
-    <a class="lnk" href="https://www.instagram.com/drones_daniel/" target="_blank" rel="noopener">@drones_daniel</a>
-    <p class="rod__base">© <span id="ano"></span> Daniel Lima de Jesus. Todos os direitos reservados.</p>
+    <p class="olho" data-rev>Antes de chamar</p>
+    <h2 class="h2" data-rev>O que todo mundo pergunta.</h2>
+
+    <div class="faq" data-rev>
+
+      <details class="faq__item">
+        <summary>Nunca contratei drone. Como funciona?</summary>
+        <div class="faq__corpo">
+          <p>Você me chama no WhatsApp e me diz três coisas: o que quer filmar, onde fica e a data. Eu confiro se dá para voar naquele lugar, te digo o que consigo fazer ali e combinamos tudo antes. No dia eu chego com o equipamento, filmo, e depois te entrego o vídeo pronto para postar.</p>
+          <p>Você não precisa entender nada de drone. Essa parte é comigo.</p>
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary>Quanto custa?</summary>
+        <div class="faq__corpo">
+          <p>Não tem tabela, e isso é a seu favor. Filmar uma casa de 200 m² e filmar um casamento de seis horas não custa a mesma coisa — se eu colocasse um preço único aqui, ou você pagaria por algo que não vai usar, ou eu entregaria menos do que você precisa.</p>
+          <p>Me conte o que você quer filmar e eu te passo o valor exato, na mesma conversa. Sem reunião, sem proposta de dez páginas.</p>
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary>Meu imóvel já tem fotos boas. Preciso mesmo de drone?</summary>
+        <div class="faq__corpo">
+          <p>A foto mostra o imóvel. O voo mostra o que o comprador está comprando de verdade: a vista, o verde em volta, a distância até a praia, o padrão da rua. Isso não cabe em foto de ambiente.</p>
+          <p>Em portal de imóveis você disputa atenção com dezenas de anúncios iguais. O que tem vídeo aéreo para de parecer mais um — e quem clica já chega na visita com o imóvel na cabeça.</p>
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary>Meu evento é pequeno. Compensa?</summary>
+        <div class="faq__corpo">
+          <p>Compensa justamente porque é o vídeo que sobra. A festa acaba naquela noite; o vídeo roda o ano inteiro no Instagram seu e no de quem esteve lá.</p>
+          <p>E o plano aéreo é o trecho que as pessoas mais repostam. Cada repost mostra o seu evento para gente que não estava lá — e é assim que chega o próximo cliente, o próximo patrocinador, o próximo convidado.</p>
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary>Qual a diferença entre o FPV e o drone normal?</summary>
+        <div class="faq__corpo">
+          <p>O FPV eu piloto com óculos, vendo o que a câmera vê. Ele mergulha, atravessa portas e vãos e entrega o plano contínuo, sem corte — é o voo que faz a pessoa parar de rolar a tela.</p>
+          <p>O convencional é estabilizado e serve para os planos abertos, calmos, que mostram o lugar inteiro. Eu levo os dois no mesmo atendimento, então o seu vídeo não fica refém de um estilo só.</p>
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary>Dá para voar em qualquer lugar?</summary>
+        <div class="faq__corpo">
+          <p>Não, e é bom você saber disso antes. Existem áreas com restrição de voo, e perto de aeroporto ou heliponto as regras mudam.</p>
+          <p>Por isso eu confiro o endereço antes de fechar qualquer coisa. Se não der para voar ali, eu te falo na hora e proponho outra saída — nunca descubro isso no dia, com você esperando.</p>
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary>E se chover ou o vento não deixar voar?</summary>
+        <div class="faq__corpo">
+          <p>A gente remarca. Drone não voa em qualquer condição, e insistir num dia ruim só produz imagem tremida que você não vai querer usar.</p>
+          <p>Eu acompanho o tempo e te aviso antes, para você não perder o dia esperando.</p>
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary>Posso usar o vídeo onde eu quiser?</summary>
+        <div class="faq__corpo">
+          <p>Pode. O vídeo é seu: anúncio pago, portal de imóveis, Instagram, site, apresentação para cliente. Eu entrego no formato que a sua divulgação precisa.</p>
+        </div>
+      </details>
+
+      <details class="faq__item">
+        <summary>Com quem eu falo?</summary>
+        <div class="faq__corpo">
+          <p>Comigo, do começo ao fim. Quem responde a mensagem, quem pilota o drone e quem entrega o vídeo é a mesma pessoa. Não tem atendente, não tem intermediário e não tem recado que se perde no caminho.</p>
+        </div>
+      </details>
+
+    </div>
+
+    <p class="faq__fim" data-rev>Ficou com alguma dúvida que não está aqui?
+      <a class="lnk" data-wa data-msg="Olá, Daniel! Vim pelo site e fiquei com uma dúvida." href="#orcamento">Me pergunte agora no WhatsApp</a>.
+    </p>
+  </div>
+</section>
+
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="rod">
+  <div class="wrap rod__in">
+    <!-- assinatura de fecho: sem moldura e sem fundo. O preto da arte
+         some no blend "screen", então a marca flutua na página. -->
+    <a class="rod__logo" href="#inicio" aria-label="Daniel Drones — início">
+      <img src="assets/logo-rodape.png" alt="Daniel Drones — Produção audiovisual aérea"
+           width="760" height="380" loading="lazy" decoding="async">
+    </a>
+
+    <div class="rod__txt">
+      <p class="rod__nome">Daniel Lima de Jesus</p>
+      <p class="rod__spec">Filmagem aérea com drone FPV e convencional · São Sebastião e Ilhabela</p>
+      <nav class="rod__social" aria-label="Redes">
+        <a href="https://www.instagram.com/drones_daniel/" target="_blank" rel="noopener">Instagram</a>
+        <a data-wa data-msg="Olá, Daniel! Vim pelo site.">WhatsApp</a>
+      </nav>
+      <p class="rod__base">© <span id="ano"></span> Daniel Drones · Todos os direitos reservados</p>
+    </div>
   </div>
 </footer>
 
-<a class="fixo" data-wa data-msg="Olá, Daniel! Vim pelo site e queria falar com você." href="#orcamento">Falar comigo</a>
+<!-- ============ MODAL DE VÍDEO ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reprodutor de vídeo" hidden>
+  <button class="modal__fechar" id="modalFechar" type="button" aria-label="Fechar">×</button>
+  <div class="modal__caixa">
+    <!-- COM áudio e com controles: é o único player que o visitante escolhe abrir -->
+    <video class="modal__video" id="modalVideo" controls playsinline preload="none"></video>
+    <p class="modal__titulo" id="modalTitulo"></p>
+  </div>
+</div>
 
+<a class="fixo" data-wa data-msg="Olá, Daniel! Vim pelo site e quero um orçamento." href="#orcamento">Solicitar orçamento</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
-<script src="script.js" defer></script>
+<script src="script.js?v=9" defer></script>
 </body>
 </html>
