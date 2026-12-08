@@ -249,17 +249,6 @@ function iniciarResto() {
     new IntersectionObserver(([e]) => topo.classList.toggle('is-vidro', !e.isIntersecting)).observe(s);
   }
 
-  /* ---- ação fixa: entra após o hero, some no orçamento ---- */
-  const fixo = $('.fixo'), hero = $('.hero'), orc = $('#orcamento');
-  if (fixo && hero && orc && 'IntersectionObserver' in window) {
-    let passou = false, noOrc = false;
-    const sinc = () => fixo.classList.toggle('is-on', passou && !noOrc);
-    new IntersectionObserver(([e]) => { passou = !e.isIntersecting; sinc(); },
-      { rootMargin: '-55% 0px 0px 0px' }).observe(hero);
-    new IntersectionObserver(([e]) => { noOrc = e.isIntersecting; sinc(); },
-      { rootMargin: '0px 0px -20% 0px' }).observe(orc);
-  }
-
   /* ---- vídeos: preview mudo só quando visível ---- */
   if ('IntersectionObserver' in window) {
     const olho = new IntersectionObserver((es) => {
